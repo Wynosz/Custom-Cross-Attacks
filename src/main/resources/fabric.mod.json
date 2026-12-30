@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "customizer",
+  "version": "${version}",
+  "name": "Customizer (Cross & Attack)",
+  "description": "Customizable crosshair and attack indicator. Press Right Shift to open the editor.",
+  "authors": ["Wynos_"],
+  "icon": "assets/customizer/icon.png",
+  "environment": "client",
+  "entrypoints": { "modmenu": ["pl.wynos.customizer.ModMenuIntegration"] },
+  "mixins": ["customizer.mixins.json"],
+  "depends": { "fabricloader": ">=0.16.0", "minecraft": "${mc}", "java": ">=21" }
+}

@@ -1,0 +1,27 @@
+plugins { id 'fabric-loom' version '1.14-SNAPSHOT' }
+
+def mc = (project.findProperty('mc') ?: '1.21.11').toString()
+def yarn = ['1.21.1': 'build.3', '1.21.4': 'build.8', '1.21.5': 'build.1',
+            '1.21.6': 'build.1', '1.21.11': 'build.4']
+if (!yarn[mc]) throw new GradleException("Nieobslugiwana wersja: ${mc}")
+
+version = "1.0.0+${mc}"
+base { archivesName = 'customizer' }
+
+sourceSets.main.java.srcDir(mc in ['1.21.6', '1.21.11'] ? 'compat/new' : 'compat/old')
+
+dependencies {
+    minecraft "com.mojang:minecraft:${mc}"
+    mappings "net.fabricmc:yarn:${mc}+${yarn[mc]}:v2"
+    modImplementation "net.fabricmc:fabric-loader:0.18.4"
+}
+
+jar { exclude 'com/terraformersmc/**' }
+
+processResources {
+    inputs.property 'version', project.version
+    inputs.property 'mc', mc
+    filesMatching('fabric.mod.json') { expand version: project.version, mc: mc }
+}
+
+tasks.withType(JavaCompile).configureEach { options.release = 21; options.encoding = 'UTF-8' }
